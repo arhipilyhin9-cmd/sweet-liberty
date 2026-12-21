@@ -17,9 +17,9 @@
 <meta property="og:title" content="Клубника в шоколаде в Севастополе - Sweet liberty">
 <meta property="og:description" content="Наборы клубники в шоколаде от 2 100 ₽ и букеты от 3 300 ₽ в Севастополе. Выберите подарок по бюджету, дату и время доставки и отправьте готовую заявку.">
 <meta property="og:image" content="/sweet-liberty/img/og-p08.jpg">
-<link rel="preload" as="image" imagesrcset="/sweet-liberty/img/p08-hero-m-390.webp 390w, /sweet-liberty/img/p08-hero-m-780.webp 780w" imagesizes="100vw" media="(max-width: 767px), (max-height: 599px)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="/sweet-liberty/img/p08-hero-w-1024.webp 1024w, /sweet-liberty/img/p08-hero-w-1440.webp 1440w, /sweet-liberty/img/p08-hero-w-1920.webp 1920w" imagesizes="100vw" media="(min-width: 768px) and (min-height: 600px) and (min-aspect-ratio: 5/4)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="/sweet-liberty/img/p08-hero-d-960.webp 960w, /sweet-liberty/img/p08-hero-d-1440.webp 1440w" imagesizes="100vw" media="(min-width: 768px) and (min-height: 600px) and (max-aspect-ratio: 5/4)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="/sweet-liberty/img/p08-hero-m-390.webp 390w, /sweet-liberty/img/p08-hero-m-780.webp 780w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="/sweet-liberty/img/p08-hero-w-1024.webp 1024w, /sweet-liberty/img/p08-hero-w-1440.webp 1440w, /sweet-liberty/img/p08-hero-w-1920.webp 1920w" imagesizes="100vw" media="(min-width: 768px) and (min-aspect-ratio: 5/4)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="/sweet-liberty/img/p08-hero-d-960.webp 960w, /sweet-liberty/img/p08-hero-d-1440.webp 1440w" imagesizes="100vw" media="(min-width: 768px) and (max-aspect-ratio: 5/4)" fetchpriority="high">
 <link rel="preload" href="/sweet-liberty/fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/sweet-liberty/fonts/onest-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/sweet-liberty/fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -183,10 +183,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .ld-c{font:500 16px/1.2 var(--f-b);white-space:nowrap}
 .ld-dots{flex:1;border-bottom:1.5px dotted #CDB6AE;transform:translateY(-4px);min-width:12px}
 .ld-row b{font:600 22px/1 var(--f-d);color:var(--price);font-variant-numeric:lining-nums tabular-nums}
-@media (min-width:768px) and (min-height:600px){
+@media (min-width:768px){
 [data-page=home] .site-header,[data-page=bukety] .site-header{position:absolute;left:0;right:0;top:0;background:transparent}
 [data-page=home] .menu,[data-page=bukety] .menu{background:rgba(30,13,11,.96)}
-.hero{display:grid;grid-template-rows:1fr auto;min-height:clamp(600px,100svh,1120px);background:var(--milk)}
+.hero{display:grid;grid-template-rows:1fr auto;min-height:min(100svh,1120px);background:var(--milk)}
 .hero-ph{grid-area:1/1/3/2;position:relative;height:auto;min-height:0;margin-bottom:40px;z-index:0}
 .hero-ph img,[data-page=bukety] .hero-ph img{object-position:50% var(--hero-y,50%)}
 [data-page=home] .hero-ph img{--hero-y:64%}
@@ -198,8 +198,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-lead,.hero-facts{color:#fff;font-weight:500;text-shadow:0 0 1px rgba(20,8,6,.85),0 1px 3px rgba(20,8,6,.8),0 0 18px rgba(20,8,6,.6)}
 .hero-cap{position:absolute;right:20px;top:112px;margin:0;font:500 14px/1.3 var(--f-b);color:var(--ink);background:rgba(255,255,255,.92);padding:10px 15px;border-radius:999px}
 .hero-tx{max-width:620px}
-.hero-tx h1{font-size:clamp(64px,6.6vw,100px);line-height:.92}
-[data-page=bukety] .hero-tx h1{font-size:clamp(50px,4.6vw,64px);line-height:.95}
+.hero-tx h1{font-size:clamp(44px,min(6.6vw,12.5svh),100px);line-height:.92}
+[data-page=bukety] .hero-tx h1{font-size:clamp(40px,min(4.6vw,9svh),64px);line-height:.95}
 [data-page=bukety] .hero-shade{--tx-r:calc(max(20px, 50% - 588px) + 540px);background:linear-gradient(90deg,rgba(26,11,8,.6) 0,rgba(26,11,8,.56) var(--tx-r),rgba(26,11,8,0) calc(var(--tx-r) + 280px)),linear-gradient(180deg,rgba(26,11,8,.34) 0%,rgba(26,11,8,0) 150px)}
 .h1-city{font-size:24px;margin-top:22px}
 .hero-lead{font-size:18px;margin-top:10px}
@@ -238,19 +238,38 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:1359px){.ld-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ld-row{flex-direction:row;align-items:baseline;justify-content:space-between}}
 @media (max-width:1099px){.budget-ladder .bd-in{grid-template-areas:"q" "cells"}}
 }
-@media (min-width:1180px) and (min-height:600px){
+@media (min-width:1180px){
 .hero-in{padding-top:128px}
 .budget:not(.budget-ladder) .bd-in{grid-template-columns:minmax(180px,220px) minmax(0,1fr) auto;grid-template-areas:"q cells all";gap:10px 20px}
 .budget:not(.budget-ladder) .bd-q{align-self:center}
 .budget:not(.budget-ladder) .bd-q h2{font-size:28px}
 .budget:not(.budget-ladder) .bd-all{min-height:50px;padding:0 22px;white-space:nowrap}
 }
-@media (min-width:768px) and (min-height:600px) and (min-aspect-ratio:5/4){
+@media (min-width:768px) and (max-height:700px){
+.hero-in{padding:84px 20px 18px}
+.hero-cap{top:84px}
+.h1-city{margin-top:14px}
+.hero-lead{margin-top:6px}
+.btn-hero{margin-top:16px;min-height:50px;padding:12px 22px}
+.hero-facts{margin-top:14px}
+.hero-ph,.hero-shade{margin-bottom:28px}
+.budget{margin-bottom:12px;padding:14px 20px}
+.bd-q h2,.budget:not(.budget-ladder) .bd-q h2{font-size:24px}
+.bd-cell{min-height:44px}
+.bd-all,.budget:not(.budget-ladder) .bd-all{min-height:44px}
+.ld-row{min-height:44px;padding:11px 10px}
+}
+@media (min-width:1180px) and (max-height:700px){
+.hd-in{padding-top:14px;padding-bottom:14px}
+.hero-in{padding-top:92px}
+.hero-cap{top:92px}
+}
+@media (min-width:768px) and (min-aspect-ratio:5/4){
 .hero-ph img,[data-page=bukety] .hero-ph img{object-position:50% calc(72px - (var(--top) - var(--y0)) * 100vw / 1440)}
 [data-page=home] .hero-ph img{--y0:300;--top:520}
 [data-page=bukety] .hero-ph img{--y0:600;--top:765}
 }
-@media (min-width:768px) and (min-height:600px) and (max-height:780px) and (min-aspect-ratio:5/4){
+@media (min-width:768px) and (max-height:780px) and (min-aspect-ratio:5/4){
 .hero-ph img,[data-page=bukety] .hero-ph img{object-position:50% calc(48px - (var(--top) - var(--y0)) * 100vw / 1440)}
 }
 .sec,.shelf{padding:52px 0}
@@ -520,8 +539,8 @@ html.op-lock{overflow-y:hidden}
 </div>
 </header><main id="main"><section class="hero" data-hero aria-labelledby="h1">
 <picture class="hero-ph">
-<source media="(min-width: 768px) and (min-height: 600px) and (min-aspect-ratio: 5/4)" srcset="/sweet-liberty/img/p08-hero-w-1024.webp 1024w, /sweet-liberty/img/p08-hero-w-1440.webp 1440w, /sweet-liberty/img/p08-hero-w-1920.webp 1920w" sizes="100vw">
-<source media="(min-width: 768px) and (min-height: 600px) and (max-aspect-ratio: 5/4)" srcset="/sweet-liberty/img/p08-hero-d-960.webp 960w, /sweet-liberty/img/p08-hero-d-1440.webp 1440w" sizes="100vw">
+<source media="(min-width: 768px) and (min-aspect-ratio: 5/4)" srcset="/sweet-liberty/img/p08-hero-w-1024.webp 1024w, /sweet-liberty/img/p08-hero-w-1440.webp 1440w, /sweet-liberty/img/p08-hero-w-1920.webp 1920w" sizes="100vw">
+<source media="(min-width: 768px) and (max-aspect-ratio: 5/4)" srcset="/sweet-liberty/img/p08-hero-d-960.webp 960w, /sweet-liberty/img/p08-hero-d-1440.webp 1440w" sizes="100vw">
 <img src="/sweet-liberty/img/p08-hero-m-390.webp" srcset="/sweet-liberty/img/p08-hero-m-390.webp 390w, /sweet-liberty/img/p08-hero-m-780.webp 780w" sizes="100vw" width="390" height="520" alt="Букет из 20 ягод клубники в молочном шоколаде в розовой бумаге с наклейкой Sweet liberty, в руке у окна" fetchpriority="high">
 </picture>
 <div class="hero-shade" aria-hidden="true"></div>
