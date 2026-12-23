@@ -446,9 +446,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .op-hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px;background:var(--bg)}
 .op-hd h2{font:600 30px/1 var(--f-d)}
 .op-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:grid;place-items:center}
-.op-sum{display:flex;gap:14px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.op-sum{display:flex;flex-wrap:wrap;gap:14px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .op-img{width:88px;height:110px;flex:none;border-radius:10px;object-fit:cover;background:#F1E7EA}
-.op-sum-t{min-width:0}
+.op-sum-t{flex:1 1 9em;min-width:auto;overflow-wrap:break-word}
 .op-name{font:600 17px/1.25 var(--f-b)}
 .op-cap{font-size:13.5px;color:var(--muted);margin-top:3px}
 .op-total{margin-top:8px;font-size:14px;color:var(--muted)}
@@ -515,9 +515,134 @@ ul,ol{margin:0;padding:0;list-style:none}
 .op{inset:0 0 0 auto;width:min(480px,100vw);height:100%;max-height:100%;border-radius:0;box-shadow:-20px 0 50px -20px rgba(0,0,0,.45)}
 .op[open]{animation:op-left .38s var(--ease-drawer)}
 .op-in{padding:0 24px 32px}
+.op.is-typing .op-send{bottom:-22px}
 }
 @keyframes op-left{from{transform:translateX(100%)}to{transform:none}}
 html.op-lock{overflow-y:hidden}
+.card-badge-m{top:auto;bottom:10px;background:var(--act);color:#fff}
+.sh-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+.sh-lab{flex:none;width:auto;min-width:5.6em;white-space:nowrap;font:600 11.5px/1.2 var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sh-row .sh-chips{flex:1;min-width:0;margin:0 -20px 0 0;padding:2px 20px 6px 0}
+@media (max-width:767px){
+.sh-row .sh-chips{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.sh-row .sh-chips.at-end{-webkit-mask-image:none;mask-image:none}
+.sh-secs .chip-k.chip-pin{position:sticky;left:0;z-index:1;box-shadow:0 0 0 10px var(--bg),18px 0 10px -4px var(--bg)}
+}
+.chip-k[aria-pressed=true]{border-color:var(--act);background:var(--act);color:#fff;box-shadow:none}
+.sh-man{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 14px 8px 8px;min-height:56px;border-radius:14px;background:#fff;border:1px solid var(--line2);text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3;transition:border-color .18s ease,transform .16s var(--ease-out)}
+.sh-man img{width:44px;height:44px;flex:none;border-radius:10px;object-fit:cover}
+.sh-man>span{flex:1;min-width:0}
+.sh-man b{display:block;font-weight:600;color:var(--act)}
+.sh-man .ico{width:18px;height:18px;color:var(--act)}
+.sh-man:active{transform:scale(.985)}
+@media (hover:hover){.sh-man:hover{border-color:var(--act)}}
+.sh-empty{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;font-size:14.5px;color:#7A3B00}
+.sh-empty p{flex:1 1 16em}
+@media (min-width:768px){
+.sh-row{margin-top:8px}
+.sh-row .sh-chips{margin:0;padding:0}
+.sh-man{display:inline-flex;max-width:560px}
+}
+.news{padding:28px 0 12px;background:#fff}
+.news-hd h2{font:600 clamp(34px,4.2vw,52px)/1 var(--f-d);letter-spacing:-.005em}
+.news-hd p{color:var(--muted);font-size:15px;margin-top:6px}
+.news-hd a{color:var(--act);font-weight:500;text-underline-offset:3px}
+.news-track{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:12px 20px 10px;scrollbar-width:none}
+.news-track::-webkit-scrollbar{display:none}
+.news-track>.card{flex:0 0 min(44vw,220px);scroll-snap-align:start}
+.news-track .card-b{padding:10px 12px 12px}
+.card-new .card-badge{background:var(--sel);color:#fff}
+.card-new .card-t{font-size:15px}
+.card-ask{margin-top:4px;font:italic 600 17px/1.1 var(--f-d);color:var(--price)}
+.card-btn{align-self:flex-start;margin-top:8px;min-height:40px;padding:8px 14px;font-size:14px;pointer-events:none}
+@media (hover:hover){.card-new:hover .card-btn{background:var(--act);color:#fff}}
+@media (min-width:768px){
+.news{padding:56px 0 48px}
+.news-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:visible;scroll-snap-type:none;margin:0;padding:20px 0 0}
+.news-track>.card{flex:none}
+.card-new .card-t{font-size:17px}
+}
+@media (min-width:1100px){
+.news-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:start;gap:24px}
+.news-track{padding:0}
+}
+.rv{margin-top:22px}
+.rv-h{font:600 12px/1.2 var(--f-b);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.rv-card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px 14px;align-items:start;margin:10px 0 0;padding:12px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.rv-ph{width:96px;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:10px}
+.rv-q{margin:0}
+.rv-q p{font:italic 500 clamp(21px,2.2vw,27px)/1.15 var(--f-d);color:var(--ink)}
+.rv-card figcaption{margin-top:6px;font-size:13px;line-height:1.35;color:var(--muted)}
+.rv-go{grid-column:1/-1;width:100%;min-height:46px}
+@media (min-width:768px){
+.rv-card{grid-template-columns:120px minmax(0,1fr);gap:6px 20px;padding:16px}
+.rv-ph{width:120px;grid-row:span 2}
+.rv-go{grid-column:2;width:auto;justify-self:start;align-self:end}
+}
+.motto{font:italic 600 clamp(24px,2.6vw,34px)/1.1 var(--f-d);color:var(--price)}
+.bk-tx .motto{font-size:clamp(24px,2.6vw,34px);color:var(--price)}
+.motto-bk{padding-top:8px;padding-bottom:4px}
+.how-pre{color:#4A3329}
+@media (max-width:899px){.ct-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}.ct-list li:nth-child(-n+2){grid-column:1/-1}.ct-list li:nth-child(n+3) a{flex-direction:column;align-items:flex-start;gap:6px;min-height:0}.ct-list li:nth-child(n+3) a>span{flex:none;max-width:100%}.ct-list b,.ct-list small{overflow-wrap:break-word}}
+@media (min-width:900px){.ct-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.ct-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){[data-page=bukety] .card-more{display:flex;grid-column:span 2}}
+.op-ask{font:italic 600 20px/1.15 var(--f-d);color:var(--price)}
+.op-when{display:flex;flex-wrap:wrap;gap:0 10px}.op-when>.fld{flex:1 1 8em;min-width:auto}.op-when input{width:0;min-width:100%}
+.op-when>.fld{display:flex;flex-direction:column}.op-when>.fld>span{flex:1 0 auto}
+.op-when input[type=date]{padding:10px} 
+.op-when>.fld-date::after{content:"30.12.20260";display:block;height:0;overflow:hidden;visibility:hidden;white-space:nowrap;font-size:16px;padding-inline:10px 50px}
+.fld input:disabled{background:#F3ECEE;color:#9A8A84}
+.op-pre{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--sel-bg);font-size:13.5px;line-height:1.4;color:#6E1840}
+.op-who .fld:first-child{margin-top:10px}
+.op-err{margin-top:6px;font-size:13.5px;color:#9B1C1C;font-weight:500}
+.fld input[aria-invalid=true]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.14)}
+.op-sum2{margin-top:18px;font-size:15px;color:#4A3329}
+.op-sum2 b{font:600 22px/1 var(--f-d);color:var(--price);font-variant-numeric:lining-nums tabular-nums}
+.op-sum2+.op-send{margin-top:10px}
+.op-send{display:flex;width:100%;margin-top:16px;min-height:54px;font-size:17px}
+.op.is-typing .op-send{position:sticky;bottom:-18px;z-index:3;box-shadow:0 0 0 10px var(--bg)}
+.op-alt{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.op-alt>p:first-child{font-size:13.5px;color:var(--muted)}
+.op-alt-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.op-alt-b .btn{flex:1 1 150px}
+.op-done{padding-top:4px}
+.op-done:focus{outline:none}
+.op-demo{padding:12px 14px;border-radius:12px;background:#FFF4E5;color:#5A3200;font-size:15px;line-height:1.4}
+.op-demo b{display:block;color:#3F2300}
+.op-done .op-sub{margin-top:16px}
+.op-done-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:16px}
+.op textarea[data-op-comment]{min-height:64px;resize:vertical}
+.op-more{margin-top:12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.op-more>summary,.op-alt>summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;cursor:pointer;list-style:none;font-weight:500;color:var(--act)}
+.op-more>summary::-webkit-details-marker,.op-alt>summary::-webkit-details-marker{display:none}
+.op-more>summary::after,.op-alt>summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .18s var(--ease-out)}
+.op-more[open]>summary::after,.op-alt[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.op-more>summary{flex-wrap:wrap;column-gap:6px;row-gap:0}
+.op-more>summary small{font-weight:400;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.op-more>.fld{margin:0 14px 14px}
+.op-alt>summary{padding:4px 0;font-size:14.5px;color:#5C4136}
+.op-alt>summary:focus-visible,.op-more>summary:focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:8px}
+.op-alt[open]>textarea{margin-top:8px}
+.oc{margin-top:10px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -22px rgba(60,20,10,.5)}
+.oc-hd{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}
+.oc-hd img{width:32px;height:32px;border-radius:50%;flex:none}
+.oc-hd small{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.oc-top{display:flex;gap:12px;align-items:center;margin-top:12px}
+.oc-ph{width:72px;height:90px;flex:none;border-radius:10px;object-fit:cover;background:#F1E7EA}
+.oc-t{font-weight:600;font-size:16.5px;line-height:1.25}
+.oc-sum{margin-top:4px;font:600 26px/1 var(--f-d);color:var(--price);font-variant-numeric:lining-nums tabular-nums}
+.oc-sum.oc-ask{font:italic 600 19px/1.15 var(--f-d)}
+.oc-rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:12px 0 0;font-size:14.5px;line-height:1.35}
+.oc-rows dt{color:var(--muted)}
+.oc-rows dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.oc-note{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);font-size:14px;color:#6E1840;font-weight:500}
+.card-new .card-p .card-ask{margin-top:0}
+.band-more{display:flex;justify-content:center;padding-top:8px;padding-bottom:6px}
+.band-more .btn{min-width:min(100%,320px)}
+@media (min-width:768px){.band-track>.card.is-more{display:none}}
+@media (max-width:767px){.band-more{display:none}}
+@media (max-width:767px){.st-ph img{aspect-ratio:1/1;object-position:50% 62%}}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }</style>
@@ -560,106 +685,145 @@ html.op-lock{overflow-y:hidden}
 </div>
 </div>
 </section><nav class="crumbs wrap" aria-label="Навигация"><a href="/sweet-liberty/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Букеты</span></nav>
+<p class="wrap motto motto-bk">Букет, который точно не завянет</p>
 <section class="shelf shelf-bk" id="vse-bukety" aria-labelledby="band-vse-h">
 <div class="band" data-band="vse">
 <div class="wrap band-hd"><div class="band-tt"><h2 id="band-vse-h">Букеты студии</h2><p class="band-sub">Фото - пример оформления, число ягод можно изменить</p></div>
 <div class="band-nav"><button type="button" class="band-arr" data-band-prev aria-label="Листать назад: Букеты студии"><svg class="ico ico-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="band-arr" data-band-next aria-label="Листать вперёд: Букеты студии"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
 <p class="wrap band-near" data-band-near hidden></p>
-<div class="band-track" data-band-track tabindex="0" role="region" aria-labelledby="band-vse-h">
-<article class="card" data-product="buket-35-belyy-kokos" data-price="6900" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<div class="band-track" id="band-vse-t" data-band-track tabindex="0" role="region" aria-labelledby="band-vse-h">
+<article class="card" data-product="buket-35-belyy-kokos" data-price="6900" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p15-400.webp" srcset="/sweet-liberty/img/p15-400.webp 400w, /sweet-liberty/img/p15-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 35 ягод: Букет 35 в белом с кокосом" loading="lazy" decoding="async"><span class="card-badge">35 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет 35 в белом с кокосом</h3>
 <p class="card-p"><b class="price"><span class="nw">6 900 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
-<p class="card-c">Белый шоколад, кокос</p><p class="card-sel" data-card-sel hidden></p></div>
+<p class="card-c">Белый и молочный, кокос</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card card-feat" data-product="buket-yarkiy-16" data-price="3300" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card card-feat" data-product="buket-yarkiy-16" data-price="3300" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><picture><source media="(min-width:1100px)" srcset="/sweet-liberty/img/p03-feat-600.webp 600w, /sweet-liberty/img/p03-feat-1160.webp 1160w" sizes="580px"><img src="/sweet-liberty/img/p03-400.webp" srcset="/sweet-liberty/img/p03-400.webp 400w, /sweet-liberty/img/p03-720.webp 720w" sizes="(min-width:1100px) 580px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 16 ягод: Букет Яркий 16" loading="lazy" decoding="async"></picture><span class="card-badge">16 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет Яркий 16</h3>
 <p class="card-p"><b class="price"><span class="nw">3 300 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
-<p class="card-c">Молочный и белый шоколад</p><p class="card-sel" data-card-sel hidden></p></div>
+<p class="card-c">Молочный, белый и розовый</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="buket-molochnyy-20" data-price="4000" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="buket-molochnyy-20" data-price="4000" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p08-400.webp" srcset="/sweet-liberty/img/p08-400.webp 400w, /sweet-liberty/img/p08-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 20 ягод: Букет в молочном 20" loading="lazy" decoding="async"><span class="card-badge">20 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет в молочном 20</h3>
 <p class="card-p"><b class="price"><span class="nw">4 000 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
 <p class="card-c">Молочный шоколад</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="buket-molochnyy-28" data-price="5550" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="buket-molochnyy-28" data-price="5550" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p23-400.webp" srcset="/sweet-liberty/img/p23-400.webp 400w, /sweet-liberty/img/p23-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 28 ягод: Букет в молочном 28" loading="lazy" decoding="async"><span class="card-badge">28 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет в молочном 28</h3>
 <p class="card-p"><b class="price"><span class="nw">5 550 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
 <p class="card-c">Молочный, шарики и вафля</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="buket-v-belom-35" data-price="6900" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="buket-v-belom-35" data-price="6900" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p07-400.webp" srcset="/sweet-liberty/img/p07-400.webp 400w, /sweet-liberty/img/p07-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 35 ягод: Букет в белом шоколаде 35" loading="lazy" decoding="async"><span class="card-badge">35 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет в белом шоколаде 35</h3>
 <p class="card-p"><b class="price"><span class="nw">6 900 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
-<p class="card-c">Белый шоколад, кокос</p><p class="card-sel" data-card-sel hidden></p></div>
+<p class="card-c">Белый и розовый, кокос</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="buket-elegantnyy-28" data-price="5550" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="buket-elegantnyy-28" data-price="5550" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p09-400.webp" srcset="/sweet-liberty/img/p09-400.webp 400w, /sweet-liberty/img/p09-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 28 ягод: Букет Элегантный 28" loading="lazy" decoding="async"><span class="card-badge">28 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет Элегантный 28</h3>
 <p class="card-p"><b class="price"><span class="nw">5 550 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
 <p class="card-c">Молочный и белый, посыпки</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="buket-20" data-price="4000" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="buket-20" data-price="4000" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p22-400.webp" srcset="/sweet-liberty/img/p22-400.webp 400w, /sweet-liberty/img/p22-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 20 ягод: Букет 20" loading="lazy" decoding="async"><span class="card-badge">20 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет 20</h3>
 <p class="card-p"><b class="price"><span class="nw">4 000 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
 <p class="card-c">Молочный и белый шоколад</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="buket-total-molochnyy-35" data-price="6900" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="buket-total-molochnyy-35" data-price="6900" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p12-400.webp" srcset="/sweet-liberty/img/p12-400.webp 400w, /sweet-liberty/img/p12-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 35 ягод: Букет &quot;Тотал молочный&quot; 35" loading="lazy" decoding="async"><span class="card-badge">35 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет &quot;Тотал молочный&quot; 35</h3>
 <p class="card-p"><b class="price"><span class="nw">6 900 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
 <p class="card-c">Молочный шоколад</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="buket-35-krasnyy" data-price="6900" data-tab="bukety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="buket-35-krasnyy" data-price="6900" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p02-400.webp" srcset="/sweet-liberty/img/p02-400.webp 400w, /sweet-liberty/img/p02-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 35 ягод: Букет 35 в красной обёртке" loading="lazy" decoding="async"><span class="card-badge">35 ягод</span></div>
 <div class="card-b"><h3 class="card-t">Букет 35 в красной обёртке</h3>
 <p class="card-p"><b class="price"><span class="nw">6 900 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
-<p class="card-c">Молочный и белый шоколад</p><p class="card-sel" data-card-sel hidden></p></div>
+<p class="card-c">Молочный, белый и ягоды без шоколада</p><p class="card-sel" data-card-sel hidden></p></div>
+</a></article>
+<article class="card" data-product="buket-svezhest-16" data-price="3300" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
+<div class="card-ph"><img src="/sweet-liberty/img/p35-400.webp" srcset="/sweet-liberty/img/p35-400.webp 400w, /sweet-liberty/img/p35-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 16 ягод: Букет Свежесть 16" loading="lazy" decoding="async"><span class="card-badge">16 ягод</span></div>
+<div class="card-b"><h3 class="card-t">Букет Свежесть 16</h3>
+<p class="card-p"><b class="price"><span class="nw">3 300 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+<p class="card-c">Молочный шоколад, посыпки</p><p class="card-sel" data-card-sel hidden></p></div>
+</a></article>
+<article class="card" data-product="buket-roskosh-35" data-price="6900" data-tab="bukety" data-tags=""><a class="card-a" data-order href="#kontakty">
+<div class="card-ph"><img src="/sweet-liberty/img/p34-400.webp" srcset="/sweet-liberty/img/p34-400.webp 400w, /sweet-liberty/img/p34-720.webp 720w" sizes="(min-width:1100px) 280px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Букет из клубники в шоколаде, 35 ягод: Букет Роскошь 35" loading="lazy" decoding="async"><span class="card-badge">35 ягод</span></div>
+<div class="card-b"><h3 class="card-t">Букет Роскошь 35</h3>
+<p class="card-p"><b class="price"><span class="nw">6 900 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+<p class="card-c">Молочный, белый и ягоды без шоколада</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
 <aside class="card card-more" aria-label="Другой размер букета"><div class="card-b"><h3 class="card-t">Нужен другой размер?</h3><p class="card-c">Число ягод в любом букете можно изменить: от 16 до 75, цена по прайсу.</p><a class="btn btn-s btn-o" href="#prays">Открыть прайс</a></div></aside>
 </div>
+
 </div>
 <div class="band band-fl" data-band="fl">
-<div class="wrap band-hd"><div class="band-tt"><h2 id="band-fl-h">С живыми цветами</h2><p class="band-sub">Клубника и розы, состав как на фото</p></div>
+<div class="wrap band-hd"><div class="band-tt"><h2 id="band-fl-h">С живыми цветами</h2><p class="band-sub">Клубника и живые цветы, состав как на фото</p></div>
 <div class="band-nav"><button type="button" class="band-arr" data-band-prev aria-label="Листать назад: С живыми цветами"><svg class="ico ico-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="band-arr" data-band-next aria-label="Листать вперёд: С живыми цветами"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
 <p class="wrap band-near" data-band-near hidden></p>
-<div class="band-track" data-band-track tabindex="0" role="region" aria-labelledby="band-fl-h">
-<article class="card" data-product="sochnaya-roza" data-price="4950" data-tab="cvety"><a class="card-a" data-order href="#kontakty">
+<div class="band-track" id="band-fl-t" data-band-track tabindex="0" role="region" aria-labelledby="band-fl-h">
+<article class="card" data-product="sochnaya-roza" data-price="4950" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p43-400.webp" srcset="/sweet-liberty/img/p43-400.webp 400w, /sweet-liberty/img/p43-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами: Сочная роза" loading="lazy" decoding="async"></div>
 <div class="card-b"><h3 class="card-t">Сочная роза</h3>
 <p class="card-p"><b class="price"><span class="nw">4 950 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
 <p class="card-c">Розы, шоколад на выбор</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="krasnaya-roza-shlyapnaya" data-price="8500" data-tab="cvety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="kompoziciya-radost" data-price="5200" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
+<div class="card-ph"><img src="/sweet-liberty/img/p53-400.webp" srcset="/sweet-liberty/img/p53-400.webp 400w, /sweet-liberty/img/p53-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами: Композиция Радость" loading="lazy" decoding="async"></div>
+<div class="card-b"><h3 class="card-t">Композиция Радость</h3>
+<p class="card-p"><b class="price"><span class="nw">5 200 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+<p class="card-c">Молочный и белый, живые розы</p><p class="card-sel" data-card-sel hidden></p></div>
+</a></article>
+<article class="card" data-product="nezhnost-v-korobke" data-price="5500" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
+<div class="card-ph"><img src="/sweet-liberty/img/p37-400.webp" srcset="/sweet-liberty/img/p37-400.webp 400w, /sweet-liberty/img/p37-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами: Нежность в коробке" loading="lazy" decoding="async"></div>
+<div class="card-b"><h3 class="card-t">Нежность в коробке</h3>
+<p class="card-p"><b class="price"><span class="nw">5 500 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+<p class="card-c">Розовые ягоды, мелкие белые цветы</p><p class="card-sel" data-card-sel hidden></p></div>
+</a></article>
+<article class="card" data-product="krasnaya-roza-shlyapnaya" data-price="8500" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p51-400.webp" srcset="/sweet-liberty/img/p51-400.webp 400w, /sweet-liberty/img/p51-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами: Красная роза в шляпной коробке" loading="lazy" decoding="async"></div>
 <div class="card-b"><h3 class="card-t">Красная роза в шляпной коробке</h3>
 <p class="card-p"><b class="price"><span class="nw">8 500 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
-<p class="card-c">Живые розы, шляпная коробка</p><p class="card-sel" data-card-sel hidden></p></div>
+<p class="card-c">Белый и молочный, живые розы</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="shlyapnaya-biryuzovoe-utro" data-price="8900" data-tab="cvety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="shlyapnaya-biryuzovoe-utro" data-price="8900" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p19-400.webp" srcset="/sweet-liberty/img/p19-400.webp 400w, /sweet-liberty/img/p19-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами: Шляпная коробка &quot;Бирюзовое утро&quot;" loading="lazy" decoding="async"></div>
 <div class="card-b"><h3 class="card-t">Шляпная коробка &quot;Бирюзовое утро&quot;</h3>
 <p class="card-p"><b class="price"><span class="nw">8 900 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
-<p class="card-c">Живые цветы, шляпная коробка</p><p class="card-sel" data-card-sel hidden></p></div>
+<p class="card-c">Молочный и розовый, живые цветы</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
-<article class="card" data-product="pylnaya-roza-myata" data-price="8950" data-tab="cvety"><a class="card-a" data-order href="#kontakty">
+<article class="card" data-product="vesna-tyulpany" data-price="8700" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
+<div class="card-ph"><img src="/sweet-liberty/img/p36-400.webp" srcset="/sweet-liberty/img/p36-400.webp 400w, /sweet-liberty/img/p36-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами: Весна с тюльпанами" loading="lazy" decoding="async"></div>
+<div class="card-b"><h3 class="card-t">Весна с тюльпанами</h3>
+<p class="card-p"><b class="price"><span class="nw">8 700 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+<p class="card-c">Живые тюльпаны, только в сезон</p><p class="card-sel" data-card-sel hidden></p></div>
+</a></article>
+<article class="card" data-product="pylnaya-roza-myata" data-price="8950" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
 <div class="card-ph"><img src="/sweet-liberty/img/p42-400.webp" srcset="/sweet-liberty/img/p42-400.webp 400w, /sweet-liberty/img/p42-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами: Пыльная роза и мята" loading="lazy" decoding="async"></div>
 <div class="card-b"><h3 class="card-t">Пыльная роза и мята</h3>
 <p class="card-p"><b class="price"><span class="nw">8 950 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
-<p class="card-c">Розы и клубника в коробке</p><p class="card-sel" data-card-sel hidden></p></div>
+<p class="card-c">Молочный и белый, розы в коробке</p><p class="card-sel" data-card-sel hidden></p></div>
+</a></article>
+<article class="card" data-product="buket-vau-75" data-price="18900" data-tab="cvety" data-tags=""><a class="card-a" data-order href="#kontakty">
+<div class="card-ph"><img src="/sweet-liberty/img/p20_crop-400.webp" srcset="/sweet-liberty/img/p20_crop-400.webp 400w, /sweet-liberty/img/p20_crop-720.webp 720w" sizes="(min-width:1100px) 230px, (min-width:768px) 30vw, 72vw" width="400" height="500" alt="Клубника в шоколаде с цветами, 75 ягод: Букет Вау-эффект 75" loading="lazy" decoding="async"><span class="card-badge">75 ягод</span></div>
+<div class="card-b"><h3 class="card-t">Букет Вау-эффект 75</h3>
+<p class="card-p"><b class="price"><span class="nw">18 900 ₽</span></b><span class="card-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+<p class="card-c">75 ягод и живые цветы</p><p class="card-sel" data-card-sel hidden></p></div>
 </a></article>
 </div>
+
 </div>
 <p class="wrap sh-note">Цветы стоят во флористической губке, как в вазе. Клубнику лучше съесть в течение суток.</p>
 </section>
 <section class="sec how" aria-labelledby="kb-h">
 <div class="wrap">
 <h2 id="kb-h">Как заказать букет</h2>
-<ol class="how-line"><li><b>Выберите размер</b><span>строка прайса или букет с фото</span></li><li><b>Дата и время</b><span>желаемые или в переписке</span></li><li><b>Заявка Татьяне</b><span>готовый текст в ВК или звонок</span></li></ol>
+<ol class="how-line"><li><b>Выберите размер</b><span>строка прайса или букет с фото</span></li><li><b>Дата и время</b><span>желаемые или в переписке</span></li><li><b>Заявка Татьяне</b><span>одной кнопкой или звонком</span></li></ol>
 <p class="how-t"><b>Оплата</b> переводом или наличными при получении</p>
 <p class="how-t"><b>Доставка</b> по городу в назначенное время, стоимость уточнит Татьяна</p><p class="how-more"><a href="/sweet-liberty/#dobavit">Что можно добавить к подарку</a></p>
 </div>
@@ -670,6 +834,7 @@ html.op-lock{overflow-y:hidden}
 <li><a href="tel:+79787499340"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span><small>Позвонить</small><b><span class="nw">+7 978</span> <span class="nw">749-93-40</span></b></span></a></li>
 <li><a href="https://vk.me/sweet_liberty_sev" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a1 1 0 0 1-1-1z"/><path d="M8.5 10.5h7M8.5 13h4.5"/></svg><span><small>Написать в сообщения группы</small><b>ВКонтакте</b></span></a></li>
 <li><a href="https://instagram.com/sweet_liberty_sev" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r=".6"/></svg><span><small>Фото новых работ</small><b>Instagram</b></span></a></li>
+<li><a href="https://wa.me/79787499340" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5l1.2-3.6A7.8 7.8 0 1 1 9 18.6z"/><path d="M9.6 9.2c.2 2.3 2.4 4.6 4.8 5l1.1-1.2-1.6-1-1 .7c-.9-.4-1.6-1.1-2-2l.7-1-1-1.6z"/></svg><span><small>Написать в</small><b>WhatsApp</b></span></a></li>
 </ul>
 </div>
 </section></main><footer class="site-footer"><div class="wrap ft">
@@ -677,11 +842,12 @@ html.op-lock{overflow-y:hidden}
 <nav class="ft-nav" aria-label="Страницы"><a href="/sweet-liberty/">Главная</a><a href="/sweet-liberty/#podarki">Подарки и цены</a><a href="/sweet-liberty/bukety/">Букеты</a><a href="/sweet-liberty/#kak-zakazat">Как заказать</a></nav>
 </div></footer><dialog class="op" data-order-panel aria-labelledby="op-title">
 <div class="op-in" data-op-scroll>
-<div class="op-hd"><h2 id="op-title">Заявка</h2><button type="button" class="op-x" data-op-close aria-label="Закрыть заявку"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="op-hd"><h2 id="op-title" data-op-title>Заявка</h2><button type="button" class="op-x" data-op-close aria-label="Закрыть заявку"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="op-form" data-op-form>
 <div class="op-sum">
 <img class="op-img" data-op-img alt="" width="88" height="110">
 <div class="op-sum-t"><p class="op-name" data-op-name></p><p class="op-cap" data-op-cap></p>
-<p class="op-total">Итого <b data-total class="nw"></b></p><p class="op-deliv">Стоимость доставки уточнит Татьяна</p>
+<p class="op-total" data-op-totalwrap>Итого <b data-total class="nw"></b></p><p class="op-total op-ask" data-op-ask hidden>Цену подскажет Татьяна</p><p class="op-deliv">Стоимость доставки уточнит Татьяна</p>
 <p class="op-warn" data-op-warn hidden></p></div>
 </div>
 <div class="op-qty" data-op-qtywrap hidden>
@@ -701,28 +867,62 @@ html.op-lock{overflow-y:hidden}
 <div class="step" data-op-banan><button type="button" data-d="-1" aria-label="Меньше бананов">-</button><output data-op-banan-n>0</output><button type="button" data-d="1" aria-label="Больше бананов">+</button></div></div>
 </div>
 <div class="op-sec op-step"><h3><span class="num">1</span>Дата и желаемое время</h3>
-<label class="fld"><span>Дата доставки</span><input type="date" data-op-date></label>
-<div class="slots" role="radiogroup" aria-label="Желаемое время" data-op-slots></div>
-<p class="op-note" data-op-slotnote>Точное время и часы доставки подтвердит Татьяна</p>
-<label class="op-agree"><input type="checkbox" data-op-agree><span>Согласовать дату и время в переписке</span></label>
+<div class="op-when">
+<label class="fld fld-date"><span>Дата доставки</span><input type="date" data-op-date></label>
+<label class="fld"><span>Желаемое время <small>необязательно</small></span><input type="text" data-op-time maxlength="40" placeholder="например, к 18:00" autocomplete="off" enterkeyhint="next"></label>
+</div>
+<p class="op-note" data-op-slotnote>Точное время подтвердит Татьяна</p>
+<label class="op-agree"><input type="checkbox" data-op-agree><span>Дату и время согласую в переписке</span></label>
 <p class="op-hint" data-op-datehint hidden></p>
-<label class="fld"><span>Адрес доставки <small>необязательно</small></span><input type="text" data-op-addr autocomplete="street-address" enterkeyhint="next"></label>
-<label class="fld" data-op-cardwrap><span>Текст открытки <small>необязательно, открытка входит в набор</small></span><input type="text" data-op-card enterkeyhint="done"></label>
+<p class="op-pre">К 14 февраля и 8 марта лучше оформить предзаказ заранее, детали можно согласовать ближе к дате</p>
 </div>
-<div class="op-sec op-step"><h3><span class="num">2</span>Текст заявки</h3>
-<p class="op-sub">Можно поправить перед отправкой.</p>
-<textarea rows="7" data-op-text aria-label="Текст заявки"></textarea>
+<div class="op-sec op-step"><h3><span class="num">2</span>Имя и телефон</h3>
+<p class="op-sub">Чтобы Татьяна знала, кому ответить.</p>
+<div class="op-who">
+<label class="fld"><span>Имя</span><input type="text" data-op-uname maxlength="60" autocomplete="name" enterkeyhint="next" aria-describedby="op-uname-err"></label>
+<p class="op-err" id="op-uname-err" data-op-uname-err hidden></p>
+<label class="fld"><span>Телефон</span><input type="tel" data-op-uphone maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+7" enterkeyhint="done" aria-describedby="op-uphone-err"></label>
+<p class="op-err" id="op-uphone-err" data-op-uphone-err hidden></p>
+<label class="fld"><span>Комментарий <small>необязательно</small></span><textarea rows="2" maxlength="300" data-op-comment placeholder="Пожелания к заказу"></textarea></label>
+<details class="op-more" data-op-more><summary>Адрес и текст открытки <small>необязательно</small></summary>
+<label class="fld"><span>Адрес доставки</span><input type="text" data-op-addr autocomplete="street-address" enterkeyhint="next"></label>
+<label class="fld" data-op-cardwrap><span>Текст открытки <small>открытка входит в набор</small></span><input type="text" data-op-card enterkeyhint="done"></label>
+</details>
+</div>
+</div>
+<p class="op-sum2" data-op-sum2 aria-live="polite"></p>
+<button type="button" class="btn op-send" data-op-send>Отправить заявку<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<details class="op-alt" data-op-manual>
+<summary>Отправить самостоятельно: скопировать текст или открыть ВК</summary>
+<p class="op-sub">Текст заявки собран сам, его можно поправить.</p>
+<textarea rows="6" data-op-text aria-label="Текст заявки для отправки вручную"></textarea>
 <p class="op-rebuild" data-op-dirty hidden>Текст изменён вручную. <button type="button" class="lnk" data-op-rebuild>Собрать заново</button></p>
-<div class="op-act">
-<button type="button" class="btn" data-copy><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Скопировать заявку</button>
-<a class="btn btn-o" data-send="vk" href="https://vk.me/sweet_liberty_sev" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a1 1 0 0 1-1-1z"/><path d="M8.5 10.5h7M8.5 13h4.5"/></svg>Открыть ВК</a>
-</div>
+<div class="op-alt-b"><button type="button" class="btn btn-s btn-o" data-copy><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Скопировать заявку</button>
+<a class="btn btn-s btn-o" data-send="vk" href="https://vk.me/sweet_liberty_sev" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a1 1 0 0 1-1-1z"/><path d="M8.5 10.5h7M8.5 13h4.5"/></svg>Открыть ВК</a></div>
 <p class="op-status" data-op-status role="status" aria-live="polite"></p>
+</details>
 <a class="op-call" href="tel:+79787499340"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Или позвонить <span class="nw">+7 978 749-93-40</span></a>
+</div>
+<div class="op-done" data-op-done hidden tabindex="-1">
+<p class="op-demo"><b>Это демо, заявка никуда не отправлена.</b> На готовом сайте она придёт Татьяне в сообщения ВКонтакте</p>
+<p class="op-sub">Так заказ увидит Татьяна:</p>
+<div class="oc" data-op-oc>
+<div class="oc-hd"><img src="/sweet-liberty/img/sticker-96.webp" width="32" height="32" alt=""><b>Новая заявка с сайта</b><small data-op-oc-time></small></div>
+<div class="oc-top"><img class="oc-ph" data-op-oc-img alt="" width="72" height="90"><div><p class="oc-t" data-op-oc-title></p><p class="oc-sum" data-op-oc-sum></p></div></div>
+<dl class="oc-rows" data-op-oc-rows></dl>
+<p class="oc-note">Стоимость доставки уточнить</p>
+</div>
+<div class="op-done-b"><button type="button" class="btn btn-o" data-op-back>Изменить заявку</button><button type="button" class="btn" data-op-finish>Готово</button></div>
+<div class="op-alt op-alt-done">
+<p>Пока сайт в демо, заявку можно отправить вручную:</p>
+<div class="op-alt-b"><button type="button" class="btn btn-s btn-o" data-copy2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Скопировать заявку</button>
+<a class="btn btn-s btn-o" data-send="vk2" href="https://vk.me/sweet_liberty_sev" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a1 1 0 0 1-1-1z"/><path d="M8.5 10.5h7M8.5 13h4.5"/></svg>Открыть ВК</a></div>
+<p class="op-status" data-op-status2 role="status" aria-live="polite"></p>
+</div>
 </div>
 </div>
 </dialog>
-<script type="application/json" id="sl-data">{"items": [{"id": "buket-molochnyy-20", "kind": "buket", "title": "Букет в молочном 20", "berries": 20, "chocolate": "молочный", "price": 4000, "composition_fixed": false, "img": "/sweet-liberty/img/p08-400.webp", "short": "Шоколад молочный"}, {"id": "buket-yarkiy-16", "kind": "buket", "title": "Букет Яркий 16", "berries": 16, "chocolate": "молочный и белый", "price": 3300, "composition_fixed": false, "img": "/sweet-liberty/img/p03-400.webp", "short": "Шоколад молочный и белый"}, {"id": "buket-35-belyy-kokos", "kind": "buket", "title": "Букет 35 в белом с кокосом", "berries": 35, "chocolate": "белый, посыпка кокос", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p15-400.webp", "short": "Шоколад белый, посыпка кокос"}, {"id": "buket-v-belom-35", "kind": "buket", "title": "Букет в белом шоколаде 35", "berries": 35, "chocolate": "белый, посыпка кокос", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p07-400.webp", "short": "Шоколад белый, посыпка кокос"}, {"id": "buket-molochnyy-28", "kind": "buket", "title": "Букет в молочном 28", "berries": 28, "chocolate": "молочный Callebaut, хрустящие шарики и вафельная крошка", "price": 5550, "composition_fixed": false, "img": "/sweet-liberty/img/p23-400.webp", "short": "Шоколад молочный, хрустящие шарики и вафельная крошка"}, {"id": "buket-elegantnyy-28", "kind": "buket", "title": "Букет Элегантный 28", "berries": 28, "chocolate": "молочный и белый с посыпками", "price": 5550, "composition_fixed": false, "img": "/sweet-liberty/img/p09-400.webp", "short": "Шоколад молочный и белый с посыпками"}, {"id": "buket-20", "kind": "buket", "title": "Букет 20", "berries": 20, "chocolate": "молочный и белый", "price": 4000, "composition_fixed": false, "img": "/sweet-liberty/img/p22-400.webp", "short": "Шоколад молочный и белый"}, {"id": "buket-total-molochnyy-35", "kind": "buket", "title": "Букет \"Тотал молочный\" 35", "berries": 35, "chocolate": "молочный", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p12-400.webp", "short": "Шоколад молочный"}, {"id": "buket-35-krasnyy", "kind": "buket", "title": "Букет 35 в красной обёртке", "berries": 35, "chocolate": "белый и молочный", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p02-400.webp", "short": "Шоколад белый и молочный"}, {"id": "pylnaya-roza-myata", "kind": "cvety", "title": "Пыльная роза и мята", "berries": null, "chocolate": "молочный и белый", "price": 8950, "composition_fixed": true, "img": "/sweet-liberty/img/p42-400.webp", "short": "Клубника в молочном и белом шоколаде с розами в коробке"}, {"id": "sochnaya-roza", "kind": "cvety", "title": "Сочная роза", "berries": null, "chocolate": "молочный или белый на выбор", "price": 4950, "composition_fixed": true, "img": "/sweet-liberty/img/p43-400.webp", "short": "Клубника в молочном или белом шоколаде на выбор с розами в коробке"}, {"id": "shlyapnaya-biryuzovoe-utro", "kind": "cvety", "title": "Шляпная коробка \"Бирюзовое утро\"", "berries": null, "chocolate": "молочный и белый", "price": 8900, "composition_fixed": true, "img": "/sweet-liberty/img/p19-400.webp", "short": "Клубника в молочном и белом шоколаде с живыми цветами в шляпной коробке"}, {"id": "krasnaya-roza-shlyapnaya", "kind": "cvety", "title": "Красная роза в шляпной коробке", "berries": null, "chocolate": "белый и молочный", "price": 8500, "composition_fixed": true, "img": "/sweet-liberty/img/p51-400.webp", "short": "Клубника в белом и молочном шоколаде с живыми розами в шляпной коробке"}, {"id": "nabor-devichiy-16", "kind": "nabor", "title": "Набор Девичий 16", "berries": 16, "chocolate": "молочный и белый", "price": 3200, "composition_fixed": false, "img": "/sweet-liberty/img/p04-400.webp", "short": "Шоколад молочный и белый"}, {"id": "nabor-estet-16", "kind": "nabor", "title": "Набор классический Эстет 16", "berries": 16, "chocolate": "молочный и белый", "price": 3200, "composition_fixed": false, "img": "/sweet-liberty/img/p05-400.webp", "short": "Шоколад молочный и белый"}, {"id": "nabor-total-molochnyy-16", "kind": "nabor", "title": "Набор \"Тотал молочный\" 16", "berries": 16, "chocolate": "молочный", "price": 3200, "composition_fixed": false, "img": "/sweet-liberty/img/p13-400.webp", "short": "Шоколад молочный"}, {"id": "nabor-klassicheskiy-20", "kind": "nabor", "title": "Набор Классический 20", "berries": 20, "chocolate": "молочный и белый", "price": 3900, "composition_fixed": false, "img": "/sweet-liberty/img/p06-400.webp", "short": "Шоколад молочный и белый"}, {"id": "nabor-garmoniya-20", "kind": "nabor", "title": "Шоколадная гармония 20", "berries": 20, "chocolate": "молочный и белый", "price": 3900, "composition_fixed": false, "img": "/sweet-liberty/img/p18-400.webp", "short": "Шоколад молочный и белый"}, {"id": "nabor-vesna-10", "kind": "nabor", "title": "Набор Весна 10", "berries": 10, "chocolate": "молочный и белый", "price": 2100, "composition_fixed": false, "img": "/sweet-liberty/img/p24-400.webp", "short": "Шоколад молочный и белый"}, {"id": "nabor-iskushenie-25", "kind": "nabor", "title": "Набор \"Искушение\" 25", "berries": 25, "chocolate": "молочный и белый", "price": 4800, "composition_fixed": false, "img": "/sweet-liberty/img/p11-400.webp", "short": "Шоколад молочный и белый"}, {"id": "nabor-s-godovshchinoy-35", "kind": "nabor", "title": "Набор \"С годовщиной\" 35", "berries": 35, "chocolate": "молочный и белый", "price": 6600, "composition_fixed": false, "img": "/sweet-liberty/img/p14-400.webp", "short": "Шоколад молочный и белый"}, {"id": "nabor-klassika-15", "kind": "nabor", "title": "Набор Классика 15", "berries": 15, "chocolate": "белый и молочный", "price": 3000, "composition_fixed": false, "img": "/sweet-liberty/img/p28-400.webp", "short": "Шоколад белый и молочный"}, {"id": "nabor-oreo-15", "kind": "nabor", "title": "Набор Орео 15", "berries": 15, "chocolate": "молочный, орео и миндаль", "price": 3000, "composition_fixed": false, "img": "/sweet-liberty/img/p29-400.webp", "short": "Шоколад молочный, орео и миндаль"}, {"id": "molochnaya-strast", "kind": "nabor", "title": "Молочная страсть", "berries": null, "chocolate": "молочный", "price": 3000, "composition_fixed": false, "img": "/sweet-liberty/img/p01-400.webp", "short": "Молочный шоколад"}, {"id": "nabor-rozhdestvo-20", "kind": "nabor", "title": "Набор Рождество 20", "berries": 20, "chocolate": "белый и молочный", "price": 3900, "composition_fixed": true, "img": "/sweet-liberty/img/p30-400.webp", "short": "Шоколад белый и молочный, новогодний декор"}, {"id": "nabor-novogodniy-10", "kind": "nabor", "title": "Набор Новогодний 10", "berries": 10, "chocolate": "белый и молочный", "price": 2100, "composition_fixed": true, "img": "/sweet-liberty/img/p52-400.webp", "short": "Шоколад белый и молочный, новогодний декор"}, {"id": "serdce-lyublyu", "kind": "osoboe", "title": "Сердце с ассорти", "berries": null, "chocolate": "белый и молочный, конфеты, фигура \"люблю\"", "price": 3500, "composition_fixed": true, "img": "/sweet-liberty/img/p41-400.webp", "short": "Клубника в белом и молочном шоколаде, конфеты и шоколадная фигура \"люблю\" в коробке-сердце"}], "price_ladders": {"nabor": {"10": 2100, "15": 3000, "16": 3200, "20": 3900, "25": 4800, "30": 5800, "35": 6600}, "buket": {"16": 3300, "20": 4000, "28": 5550, "35": 6900, "41": 8000, "45": 8800, "60": 12000, "75": 15000}}, "extras": {"plitka_s_nadpisyu": {"price": 950}, "banan_v_shokolade": {"price": 200}}, "vk": "https://vk.me/sweet_liberty_sev"}</script>
-<script src="/sweet-liberty/assets/app.js?v=ac33a8ad" defer></script>
+<script type="application/json" id="sl-data">{"items": [{"id": "buket-molochnyy-20", "kind": "buket", "title": "Букет в молочном 20", "berries": 20, "chocolate": "молочный", "price": 4000, "composition_fixed": false, "img": "/sweet-liberty/img/p08-400.webp", "short": "Шоколад молочный", "tags": []}, {"id": "buket-yarkiy-16", "kind": "buket", "title": "Букет Яркий 16", "berries": 16, "chocolate": "молочный и белый", "price": 3300, "composition_fixed": false, "img": "/sweet-liberty/img/p03-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "buket-35-belyy-kokos", "kind": "buket", "title": "Букет 35 в белом с кокосом", "berries": 35, "chocolate": "белый, посыпка кокос", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p15-400.webp", "short": "Шоколад белый, посыпка кокос", "tags": []}, {"id": "buket-v-belom-35", "kind": "buket", "title": "Букет в белом шоколаде 35", "berries": 35, "chocolate": "белый, посыпка кокос", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p07-400.webp", "short": "Шоколад белый, посыпка кокос", "tags": []}, {"id": "buket-molochnyy-28", "kind": "buket", "title": "Букет в молочном 28", "berries": 28, "chocolate": "молочный Callebaut, хрустящие шарики и вафельная крошка", "price": 5550, "composition_fixed": false, "img": "/sweet-liberty/img/p23-400.webp", "short": "Шоколад молочный, хрустящие шарики и вафельная крошка", "tags": []}, {"id": "buket-elegantnyy-28", "kind": "buket", "title": "Букет Элегантный 28", "berries": 28, "chocolate": "молочный и белый с посыпками", "price": 5550, "composition_fixed": false, "img": "/sweet-liberty/img/p09-400.webp", "short": "Шоколад молочный и белый с посыпками", "tags": []}, {"id": "buket-20", "kind": "buket", "title": "Букет 20", "berries": 20, "chocolate": "молочный и белый", "price": 4000, "composition_fixed": false, "img": "/sweet-liberty/img/p22-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "buket-total-molochnyy-35", "kind": "buket", "title": "Букет \"Тотал молочный\" 35", "berries": 35, "chocolate": "молочный", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p12-400.webp", "short": "Шоколад молочный", "tags": []}, {"id": "buket-35-krasnyy", "kind": "buket", "title": "Букет 35 в красной обёртке", "berries": 35, "chocolate": "белый и молочный", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p02-400.webp", "short": "Шоколад белый и молочный", "tags": []}, {"id": "pylnaya-roza-myata", "kind": "cvety", "title": "Пыльная роза и мята", "berries": null, "chocolate": "молочный и белый", "price": 8950, "composition_fixed": true, "img": "/sweet-liberty/img/p42-400.webp", "short": "Клубника в молочном и белом шоколаде с розами в коробке", "tags": []}, {"id": "sochnaya-roza", "kind": "cvety", "title": "Сочная роза", "berries": null, "chocolate": "молочный или белый на выбор", "price": 4950, "composition_fixed": true, "img": "/sweet-liberty/img/p43-400.webp", "short": "Клубника в молочном или белом шоколаде на выбор с розами в коробке", "tags": []}, {"id": "shlyapnaya-biryuzovoe-utro", "kind": "cvety", "title": "Шляпная коробка \"Бирюзовое утро\"", "berries": null, "chocolate": "молочный и белый", "price": 8900, "composition_fixed": true, "img": "/sweet-liberty/img/p19-400.webp", "short": "Клубника в молочном и белом шоколаде с живыми цветами в шляпной коробке", "tags": []}, {"id": "krasnaya-roza-shlyapnaya", "kind": "cvety", "title": "Красная роза в шляпной коробке", "berries": null, "chocolate": "белый и молочный", "price": 8500, "composition_fixed": true, "img": "/sweet-liberty/img/p51-400.webp", "short": "Клубника в белом и молочном шоколаде с живыми розами в шляпной коробке", "tags": []}, {"id": "nabor-devichiy-16", "kind": "nabor", "title": "Набор Девичий 16", "berries": 16, "chocolate": "молочный и белый", "price": 3200, "composition_fixed": false, "img": "/sweet-liberty/img/p04-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-estet-16", "kind": "nabor", "title": "Набор классический Эстет 16", "berries": 16, "chocolate": "молочный и белый", "price": 3200, "composition_fixed": false, "img": "/sweet-liberty/img/p05-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-total-molochnyy-16", "kind": "nabor", "title": "Набор \"Тотал молочный\" 16", "berries": 16, "chocolate": "молочный", "price": 3200, "composition_fixed": false, "img": "/sweet-liberty/img/p13-400.webp", "short": "Шоколад молочный", "tags": []}, {"id": "nabor-klassicheskiy-20", "kind": "nabor", "title": "Набор Классический 20", "berries": 20, "chocolate": "молочный и белый", "price": 3900, "composition_fixed": false, "img": "/sweet-liberty/img/p06-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-garmoniya-20", "kind": "nabor", "title": "Шоколадная гармония 20", "berries": 20, "chocolate": "молочный и белый", "price": 3900, "composition_fixed": false, "img": "/sweet-liberty/img/p18-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-vesna-10", "kind": "nabor", "title": "Набор Весна 10", "berries": 10, "chocolate": "молочный и белый", "price": 2100, "composition_fixed": false, "img": "/sweet-liberty/img/p24-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-iskushenie-25", "kind": "nabor", "title": "Набор \"Искушение\" 25", "berries": 25, "chocolate": "молочный и белый", "price": 4800, "composition_fixed": false, "img": "/sweet-liberty/img/p11-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-s-godovshchinoy-35", "kind": "nabor", "title": "Набор \"С годовщиной\" 35", "berries": 35, "chocolate": "молочный и белый", "price": 6600, "composition_fixed": false, "img": "/sweet-liberty/img/p14-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-klassika-15", "kind": "nabor", "title": "Набор Классика 15", "berries": 15, "chocolate": "белый и молочный", "price": 3000, "composition_fixed": false, "img": "/sweet-liberty/img/p28-400.webp", "short": "Шоколад белый и молочный", "tags": []}, {"id": "nabor-oreo-15", "kind": "nabor", "title": "Набор Орео 15", "berries": 15, "chocolate": "молочный, орео и миндаль", "price": 3000, "composition_fixed": false, "img": "/sweet-liberty/img/p29-400.webp", "short": "Шоколад молочный, орео и миндаль", "tags": []}, {"id": "molochnaya-strast", "kind": "nabor", "title": "Молочная страсть", "berries": null, "chocolate": "молочный", "price": 3000, "composition_fixed": false, "img": "/sweet-liberty/img/p01-400.webp", "short": "Молочный шоколад", "tags": []}, {"id": "nabor-rozhdestvo-20", "kind": "nabor", "title": "Набор Рождество 20", "berries": 20, "chocolate": "белый и молочный", "price": 3900, "composition_fixed": true, "img": "/sweet-liberty/img/p30-400.webp", "short": "Шоколад белый и молочный, новогодний декор", "tags": []}, {"id": "nabor-novogodniy-10", "kind": "nabor", "title": "Набор Новогодний 10", "berries": 10, "chocolate": "белый и молочный", "price": 2100, "composition_fixed": true, "img": "/sweet-liberty/img/p52-400.webp", "short": "Шоколад белый и молочный, новогодний декор", "tags": []}, {"id": "serdce-lyublyu", "kind": "osoboe", "title": "Сердце с ассорти", "berries": null, "chocolate": "белый и молочный, конфеты, фигура \"люблю\"", "price": 3500, "composition_fixed": true, "img": "/sweet-liberty/img/p41-400.webp", "short": "Клубника в белом и молочном шоколаде, конфеты и шоколадная фигура \"люблю\" в коробке-сердце", "tags": []}, {"id": "nabor-siren-10", "kind": "nabor", "title": "Набор Сирень 10", "berries": 10, "chocolate": "молочный и белый", "price": 2100, "composition_fixed": false, "img": "/sweet-liberty/img/p16-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "buket-vau-75", "kind": "cvety", "title": "Букет Вау-эффект 75", "berries": 75, "chocolate": "молочный и белый", "price": 18900, "composition_fixed": true, "img": "/sweet-liberty/img/p20_crop-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-s-dnem-rozhdeniya-16", "kind": "nabor", "title": "Набор С днём рождения 16", "berries": 16, "chocolate": "молочный и белый", "price": 3400, "composition_fixed": true, "img": "/sweet-liberty/img/p21_crop-400.webp", "short": "Шоколад молочный и белый", "tags": ["nadpis"]}, {"id": "nabor-mechta-10", "kind": "nabor", "title": "Набор Мечта 10", "berries": 10, "chocolate": "розовый", "price": 2100, "composition_fixed": false, "img": "/sweet-liberty/img/p31-400.webp", "short": "Шоколад розовый", "tags": []}, {"id": "nabor-zhurnal-12", "kind": "nabor", "title": "Набор Журнал 12", "berries": 12, "chocolate": "молочный и белый", "price": 2350, "composition_fixed": true, "img": "/sweet-liberty/img/p32_crop-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "buket-roskosh-35", "kind": "buket", "title": "Букет Роскошь 35", "berries": 35, "chocolate": "молочный и белый", "price": 6900, "composition_fixed": false, "img": "/sweet-liberty/img/p34-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "buket-svezhest-16", "kind": "buket", "title": "Букет Свежесть 16", "berries": 16, "chocolate": "молочный", "price": 3300, "composition_fixed": false, "img": "/sweet-liberty/img/p35-400.webp", "short": "Шоколад молочный", "tags": []}, {"id": "vesna-tyulpany", "kind": "cvety", "title": "Весна с тюльпанами", "berries": null, "chocolate": "молочный и белый", "price": 8700, "composition_fixed": true, "img": "/sweet-liberty/img/p36-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nezhnost-v-korobke", "kind": "cvety", "title": "Нежность в коробке", "berries": null, "chocolate": "белый", "price": 5500, "composition_fixed": true, "img": "/sweet-liberty/img/p37-400.webp", "short": "Шоколад белый", "tags": []}, {"id": "klubnika-i-plitka", "kind": "nabor", "title": "Клубника и плитка с надписью", "berries": null, "chocolate": "молочный и белый", "price": 2500, "composition_fixed": true, "img": "/sweet-liberty/img/p39_crop-400.webp", "short": "Шоколад молочный и белый", "tags": ["nadpis"]}, {"id": "nabor-prazdnik", "kind": "nabor", "title": "Набор Праздник", "berries": null, "chocolate": "белый и молочный", "price": 1850, "composition_fixed": true, "img": "/sweet-liberty/img/p44_crop-400.webp", "short": "Шоколад белый и молочный", "tags": ["detyam", "frukty", "nadpis"]}, {"id": "klassicheskiy-s-malinoy-10", "kind": "nabor", "title": "Классический с малиной 10", "berries": 10, "chocolate": "молочный", "price": 2100, "composition_fixed": false, "img": "/sweet-liberty/img/p45-400.webp", "short": "Шоколад молочный", "tags": []}, {"id": "nabor-v-belom-20", "kind": "nabor", "title": "Набор в белом 20", "berries": 20, "chocolate": "белый", "price": 3900, "composition_fixed": false, "img": "/sweet-liberty/img/p46-400.webp", "short": "Шоколад белый", "tags": []}, {"id": "nabor-muzhchine", "kind": "nabor", "title": "Набор мужчине", "berries": null, "chocolate": "белый и молочный", "price": 4000, "composition_fixed": true, "img": "/sweet-liberty/img/p47-400.webp", "short": "Шоколад белый и молочный", "tags": ["muzhchine", "frukty", "nadpis"]}, {"id": "nabor-v-golubom", "kind": "nabor", "title": "Набор в голубом", "berries": null, "chocolate": "белый и молочный", "price": 3900, "composition_fixed": true, "img": "/sweet-liberty/img/p48-400.webp", "short": "Шоколад белый и молочный", "tags": ["frukty"]}, {"id": "mishki-v-lesu-16", "kind": "nabor", "title": "Мишки в лесу 16", "berries": 16, "chocolate": "молочный и белый", "price": 3200, "composition_fixed": false, "img": "/sweet-liberty/img/p49-400.webp", "short": "Шоколад молочный и белый", "tags": ["detyam"]}, {"id": "kompoziciya-radost", "kind": "cvety", "title": "Композиция Радость", "berries": null, "chocolate": "молочный и белый", "price": 5200, "composition_fixed": true, "img": "/sweet-liberty/img/p53-400.webp", "short": "Шоколад молочный и белый", "tags": []}, {"id": "nabor-mishki-20", "kind": "nabor", "title": "Набор Мишки 20", "berries": 20, "chocolate": "белый и молочный", "price": 3900, "composition_fixed": false, "img": "/sweet-liberty/img/p54-400.webp", "short": "Шоколад белый и молочный", "tags": ["detyam"]}, {"id": "new-golubika", "kind": "novinka", "title": "Клубника с голубикой", "berries": null, "chocolate": null, "price": null, "composition_fixed": false, "img": "/sweet-liberty/img/i02_golubika-400.webp", "tags": ["frukty"]}, {"id": "new-yagodnyy", "kind": "novinka", "title": "Клубника, малина, голубика и банан", "berries": null, "chocolate": null, "price": null, "composition_fixed": false, "img": "/sweet-liberty/img/i03_yagodnyy-400.webp", "tags": ["frukty"]}, {"id": "new-finiki", "kind": "novinka", "title": "Финики с орехом в шоколаде", "berries": null, "chocolate": null, "price": null, "composition_fixed": false, "img": "/sweet-liberty/img/i01_finiki-400.webp", "tags": []}], "price_ladders": {"nabor": {"10": 2100, "15": 3000, "16": 3200, "20": 3900, "25": 4800, "30": 5800, "35": 6600}, "buket": {"16": 3300, "20": 4000, "28": 5550, "35": 6900, "41": 8000, "45": 8800, "60": 12000, "75": 15000}}, "extras": {"plitka_s_nadpisyu": {"price": 950}, "banan_v_shokolade": {"price": 200}}, "vk": "https://vk.me/sweet_liberty_sev", "featured": {"nabory": ["nabor-vesna-10", "nabor-devichiy-16", "nabor-s-dnem-rozhdeniya-16", "nabor-mechta-10"], "bukety": ["buket-yarkiy-16", "buket-elegantnyy-28", "buket-svezhest-16", "buket-v-belom-35"], "cvety": ["pylnaya-roza-myata", "krasnaya-roza-shlyapnaya", "vesna-tyulpany", "kompoziciya-radost"]}}</script>
+<script src="/sweet-liberty/assets/app.js?v=11dd0c01" defer></script>
 </body>
 </html>
